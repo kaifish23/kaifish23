@@ -1,0 +1,65 @@
+import time
+import sys
+
+# I Don't Want to Set the World on Fire by The Ink Spots
+
+LYRICS = [
+    [(6.44, 6.44, "I"), (6.74, 7.24, "don't"), (7.4, 7.8, "want"),
+     (7.84, 7.88, "to"), (8.12, 8.3, "set"), (8.46, 8.56, "the"),
+     (8.7, 9.94, "world"), (10.04, 11.12, "on"), (11.32, 11.94, "fire")],
+
+    [(16.24, 16.24, "I"), (16.76, 17.2, "just"), (17.32, 17.6, "want"),
+     (17.7, 17.8, "to"), (18.0, 20.26, "start")],
+
+    [(20.36, 20.36, "A"), (20.58, 21.42, "flame"), (21.5, 21.52, "in"),
+     (21.64, 21.92, "your"), (22.3, 27.54, "heart")],
+
+    [(27.62, 27.84, "In"), (28.12, 28.6, "my"), (28.82, 29.24, "heart"),
+     (29.52, 29.52, "I"), (29.62, 29.92, "have"), (29.98, 30.14, "but"),
+     (30.34, 30.76, "one"), (31.52, 33.56, "desire")],
+
+    [(36.88, 38.04, "And"), (38.18, 38.48, "that"), (38.76, 39.0, "one"),
+     (39.22, 39.4, "is"), (39.52, 39.64, "you")],
+
+    [(41.66, 41.76, "No"), (42.2, 43.0, "other"), (43.2, 43.44, "will"),
+     (43.62, 43.7, "do")],
+]
+
+OFFSET = 0.0         
+MIN_WORD_TIME = 0.15  
+MAX_WORD_TIME = 3.0   
+
+def type_word(word, start, end, clock):
+    duration = min(max(end - start, MIN_WORD_TIME), MAX_WORD_TIME)
+    delay = duration / len(word)
+    for i, ch in enumerate(word):
+        target = clock + OFFSET + start + i * delay
+        wait = target - time.perf_counter()
+        if wait > 0:
+            time.sleep(wait)
+        sys.stdout.write(ch)
+        sys.stdout.flush()
+
+def sing_song():
+    input("Ready? Press Enter, then immediately unpause the music")
+    clock = time.perf_counter()
+    for line in LYRICS:
+        for j, (start, end, word) in enumerate(line):
+            type_word(word, start, end, clock)
+            if j < len(line) - 1:
+                sys.stdout.write(" ")
+        print()
+
+def end_message():
+    print() 
+    message = "I love you so much, Ian <3"
+    for ch in message:
+        sys.stdout.write(ch)
+        sys.stdout.flush()
+        time.sleep(0.09)   
+    print()
+
+if __name__ == "__main__":
+    sing_song()
+    end_message()
+    input("\nPress Enter to close")
